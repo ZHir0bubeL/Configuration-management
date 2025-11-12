@@ -2,12 +2,6 @@ import argparse
 import requests
 
 # Этап 1
-def validate_positive_int(value):
-    ivalue = int(value)
-
-    return ivalue
-
-
 def stage_1():
     parser = argparse.ArgumentParser(
         description="Анализатор зависимостей пакетов",
@@ -76,16 +70,14 @@ def stage_1():
 # Этап 2
 def stage_2():
     url = "https://crates.io/api/v1/crates/axum/0.8.6/dependencies"
-    answer = requests.get(url).json()["dependencies"]
-    for i in range(len(answer)):
-        for key in answer[i]:
-            if type(answer[i][key]) == list:
-                if len(answer[i][key]) != 0:
-                    print(key + ': ' + ", ".join(answer[i][key]))
-                else:
-                    print(key + ': -')
-            else:
-                print(key + ': ' + str(answer[i][key]))
+    response = requests.get(url)
+    data = response.json()
+
+    dependencies = data["dependencies"]
+
+    print("Прямые зависимости пакета axum:")
+    for dep in dependencies:
+        print(f"Пакет: {dep['crate_id']}; Версия: {dep['req']}")
 
 
 # Вызов!!!!!!
