@@ -79,7 +79,7 @@ def get_dependencies(dep_name, dep_version):
     data = response.json()
     try:
         dependencies = data["dependencies"]
-        print("ok")
+        # print("ok")
     except:
         # print('skip')
         return 0
