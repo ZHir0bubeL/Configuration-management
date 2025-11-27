@@ -23,7 +23,7 @@ class T(lark.Transformer):
     STR_ = str
 
     def strings(self, str_):
-        return str_
+        return str_[0]
 
     def array(self, value):
         return value
