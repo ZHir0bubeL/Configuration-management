@@ -1,46 +1,24 @@
-import os
-import socket
+# вариант 36
 
-username = os.getlogin()
-hostname = socket.gethostname()
+import argparse
+import json
 
-while True:
-    command = input(f"\n{username}@{hostname}:~$ ")
-    key = False
-    key_exit = False
-    for name in os.environ:
-        command = command.replace("$" + name, os.environ[name])
-    command = command.split()
+parser = argparse.ArgumentParser()
+parser.add_argument("-ip", "--input-path", type=str, default="input.json")
+parser.add_argument("-op", "--output-path", type=str, default="output.bin")
+parser.add_argument("-t", "--test", type=int, default=0)
 
-    for j in range(len(command)):
-        if command[j] == "cd":
-            print(command[j] + ':', end=' ')
-            key = True
-            for i in range(j + 1, len(command)):
-                if command[i] != "ls" and command[i] != "cd" and command[i][0] != "$" and command[i] != "exit":
-                    print(command[i], end=' ')
-                else:
-                    j = i
-                    print("\n", end='')
-                    break
+args = parser.parse_args()
+with open(args.input_path, "r") as f:
+    src = f.read()
 
-        elif command[j] == "ls":
-            print(command[j] + ':', end=' ')
-            for i in range(j + 1, len(command)):
-                if command[i] != "ls" and command[i] != "cd" and command[i][0] != "$" and command[i] != "exit":
-                    print(command[i], end=' ')
-                else:
-                    j = i
-                    print("\n", end='')
-                    break
+programm = json.loads(src)
+output = []
+for i in programm:
+    output.append(list(i.values()))
 
-        elif command[j] == "exit":
-            print("Exit")
-            key_exit = True
-            break
+with open(args.output_path, "w") as f:
+    f.write(str(output))
 
-        elif not key:
-            print("Invalid command")
-            break
-
-    if key_exit: break
+if args.test:
+    print(output)

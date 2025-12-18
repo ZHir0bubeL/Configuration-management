@@ -1,0 +1,20 @@
+[{
+    "op": "load",
+    "address-b": 0,
+    "const": 4
+},
+{
+    "op": "read",
+    "address-b": 1,
+    "address-c": 1
+},
+{
+    "op": "popcnt",
+    "address-b": 0,
+    "address-c": 2
+},
+{
+    "op": "write",
+    "address-b": 2,
+    "address-c": 3
+}]
