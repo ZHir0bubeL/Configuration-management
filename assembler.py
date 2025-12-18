@@ -25,7 +25,6 @@ while True:
                     break
 
         elif command[j] == "ls":
-            key = True
             print(command[j] + ':', end=' ')
             for i in range(j + 1, len(command)):
                 if command[i] != "ls" and command[i] != "cd" and command[i][0] != "$" and command[i] != "exit":
